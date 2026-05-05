@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal</title>
+</head>
+<body>
+    <h1>Welcome to My Farm!</h1>
+    <h2>Animals</h2>
+    {% for animal in animals %}
+        <p>
+            {{animal.name}} the {{animal.kind}} says {{animal.sound}}!
+        </p>
+    {% endfor %}
+
+    <h2>Crops</h2>
+    {% for crop in crops %}
+        <p>
+            {{crop.name}} is a {{crop.type}} - 
+            {% if crop.ready %} 
+                Ready to harvest!
+            {% else %} 
+                Not ready yet. 
+            {% endif %}
+        </p>
+    {%endfor %}
+</body>
+</html>
